@@ -1,166 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Biplab Mondal — Graphic Designer. Explore poster, banner and background design work.">
-  <meta name="theme-color" content="#071426">
-  <title>Biplab Mondal | Graphic Designer</title>
-  <style>
-    :root {
-      --bg: #071426; --panel: #0d2038; --panel2: #102944;
-      --blue: #00c8ff; --blue2: #168bff; --text: #edf7ff;
-      --muted: #a9bfd2; --line: rgba(164,205,232,.16);
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body {
-      margin: 0; color: var(--text); background:
-      radial-gradient(circle at 85% 8%, rgba(0,200,255,.13), transparent 26rem),
-      radial-gradient(circle at 5% 45%, rgba(22,139,255,.10), transparent 25rem),
-      var(--bg);
-      font-family: Arial, Helvetica, sans-serif; line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
-    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
-      background: rgba(7,20,38,.88); border-bottom: 1px solid var(--line);
-    }
-    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { font-weight: 800; letter-spacing: .4px; font-size: 1.15rem; }
-    .brand span { color: var(--blue); }
-    .navlinks { display: flex; gap: 24px; color: var(--muted); font-size: .92rem; }
-    .navlinks a:hover { color: var(--blue); }
-    .hero { min-height: 590px; display: grid; grid-template-columns: 1.2fr .8fr; align-items: center; gap: 50px; padding: 78px 0; }
-    .eyebrow { color: var(--blue); font-weight: 700; letter-spacing: 2px; text-transform: uppercase; font-size: .78rem; }
-    h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.06; margin: 14px 0 18px; letter-spacing: -2px; }
-    h1 span { color: var(--blue); }
-    .lead { max-width: 610px; color: var(--muted); font-size: 1.08rem; }
-    .actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
-    .btn { display: inline-block; padding: 12px 20px; border-radius: 8px; font-weight: 700; border: 1px solid var(--blue); }
-    .btn.primary { color: #031321; background: var(--blue); }
-    .btn.secondary { color: var(--text); }
-    .profile-wrap { display: grid; place-items: center; }
-    .profile {
-      width: min(310px, 72vw); aspect-ratio: 1; border-radius: 50%;
-      display: grid; place-items: center; font-size: 5.4rem; font-weight: 800;
-      color: #eafaff; background: linear-gradient(145deg, #0b3152, #087fa8 55%, #0a2441);
-      border: 1px solid rgba(0,200,255,.6);
-      box-shadow: 0 0 0 16px rgba(0,200,255,.045), 0 0 65px rgba(0,200,255,.18);
-    }
-    section { padding: 76px 0; }
-    .section-head { margin-bottom: 30px; }
-    .section-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin: 5px 0; }
-    .section-head p { color: var(--muted); margin: 0; }
-    .about-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; }
-    .card { background: linear-gradient(145deg, rgba(16,41,68,.92), rgba(10,29,50,.92)); border: 1px solid var(--line); border-radius: 16px; padding: 26px; }
-    .card p { color: var(--muted); margin-bottom: 0; }
-    .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .fact { padding: 17px; border-radius: 12px; background: rgba(0,200,255,.06); border: 1px solid var(--line); }
-    .fact strong { display: block; color: var(--blue); font-size: 1.05rem; }
-    .fact small { color: var(--muted); }
-    .skills { display: flex; flex-wrap: wrap; gap: 12px; }
-    .skill { padding: 10px 15px; border-radius: 30px; background: rgba(0,200,255,.08); border: 1px solid rgba(0,200,255,.22); color: #dff8ff; }
-    .portfolio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .work { min-height: 205px; display: flex; flex-direction: column; justify-content: end; overflow: hidden; position: relative; }
-    .work:before { content: ""; position: absolute; inset: 0; opacity: .9; background: linear-gradient(135deg, rgba(0,200,255,.25), transparent 55%), linear-gradient(35deg, #102944, #0a1a2d); }
-    .work:nth-child(2):before { background: linear-gradient(135deg, rgba(22,139,255,.35), transparent 60%), linear-gradient(35deg, #182c4b, #0a1a2d); }
-    .work:nth-child(3):before { background: linear-gradient(135deg, rgba(0,200,255,.22), transparent 60%), linear-gradient(35deg, #163b4b, #0a1a2d); }
-    .work > * { position: relative; }
-    .work .number { color: var(--blue); font-size: .78rem; letter-spacing: 2px; }
-    .work h3 { margin: 4px 0 0; font-size: 1.25rem; }
-    .work p { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
-    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 25px; }
-    .contact-box p { max-width: 600px; color: var(--muted); }
-    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .88rem; }
-    footer .wrap { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
-    @media (max-width: 760px) {
-      .navlinks { gap: 12px; font-size: .82rem; }
-      .hero, .about-grid { grid-template-columns: 1fr; }
-      .hero { text-align: center; gap: 38px; padding-top: 58px; }
-      .lead { margin-inline: auto; }
-      .actions { justify-content: center; }
-      .profile-wrap { grid-row: 1; }
-      .profile { width: 220px; font-size: 4rem; }
-      .portfolio { grid-template-columns: 1fr; }
-      .contact-box { align-items: flex-start; flex-direction: column; }
-    }
-    @media (max-width: 430px) {
-      .wrap { width: min(100% - 28px, 1100px); }
-      nav { align-items: flex-start; flex-direction: column; padding: 14px 0; }
-      .navlinks { width: 100%; justify-content: space-between; }
-      .facts { grid-template-columns: 1fr 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Biplab Mondal — Graphic Designer. Explore poster, banner, visiting card and background design work.">
+<meta name="theme-color" content="#071426">
+<title>Biplab Mondal | Graphic Designer</title>
+<style>
+:root{--bg:#071426;--panel:#0d2038;--panel2:#102944;--blue:#00c8ff;--blue2:#168bff;--text:#edf7ff;--muted:#a9bfd2;--line:rgba(164,205,232,.16)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--text);background:radial-gradient(circle at 85% 8%,rgba(0,200,255,.13),transparent 26rem),radial-gradient(circle at 5% 45%,rgba(22,139,255,.10),transparent 25rem),var(--bg);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+a{color:inherit;text-decoration:none}.wrap{width:min(1100px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(14px);background:rgba(7,20,38,.9);border-bottom:1px solid var(--line)}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:800;letter-spacing:.5px;font-size:1.15rem}.brand span{color:var(--blue)}
+.navlinks{display:flex;gap:24px;color:var(--muted);font-size:.92rem}.navlinks a:hover{color:var(--blue)}
+.hero{min-height:590px;display:grid;grid-template-columns:1.15fr .85fr;align-items:center;gap:50px;padding:72px 0}
+.eyebrow{color:var(--blue);font-weight:700;letter-spacing:2px;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.7rem,7vw,5rem);line-height:1.06;margin:14px 0 18px;letter-spacing:-2px}h1 span{color:var(--blue)}
+.lead{max-width:610px;color:var(--muted);font-size:1.08rem}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}.btn{display:inline-block;padding:12px 20px;border-radius:8px;font-weight:700;border:1px solid var(--blue);transition:.2s}.btn.primary{color:#031321;background:var(--blue)}.btn.secondary{color:var(--text)}.btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(0,200,255,.15)}
+.profile-wrap{display:grid;place-items:center}.profile-frame{width:min(330px,75vw);aspect-ratio:1;border-radius:50%;padding:7px;background:linear-gradient(145deg,var(--blue),#147bff);box-shadow:0 0 0 16px rgba(0,200,255,.045),0 0 65px rgba(0,200,255,.18);overflow:hidden}.profile-frame img{width:100%;height:100%;object-fit:cover;object-position:center 20%;border-radius:50%;background:#fff}
+section{padding:76px 0}.section-head{margin-bottom:30px}.section-head h2{font-size:clamp(1.9rem,4vw,2.6rem);margin:5px 0}.section-head p{color:var(--muted);margin:0}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}.card{background:linear-gradient(145deg,rgba(16,41,68,.92),rgba(10,29,50,.92));border:1px solid var(--line);border-radius:16px;padding:26px}.card p{color:var(--muted);margin-bottom:0}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:17px;border-radius:12px;background:rgba(0,200,255,.06);border:1px solid var(--line)}.fact strong{display:block;color:var(--blue);font-size:1.05rem}.fact small{color:var(--muted)}
+.skills{display:flex;flex-wrap:wrap;gap:12px}.skill{padding:10px 15px;border-radius:30px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.22);color:#dff8ff}
+.portfolio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.work{padding:14px;overflow:hidden}.work img{width:100%;height:230px;object-fit:contain;background:#f7f9fc;border-radius:10px;display:block}.work h3{margin:13px 4px 2px;font-size:1.2rem}.work p{margin:0 4px 5px;color:var(--muted);font-size:.9rem}
+.work.wide{grid-column:span 2}.work.wide img{height:280px}.work.tall img{height:410px;object-fit:contain}
+.contact-box{display:flex;align-items:center;justify-content:space-between;gap:25px}.contact-box p{max-width:600px;color:var(--muted)}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:260px}.contact-link{padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(0,200,255,.06);overflow-wrap:anywhere}.contact-link strong{color:var(--blue);display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:220px}.portfolio{grid-template-columns:1fr}.work.wide{grid-column:auto}.work img,.work.wide img{height:230px}.work.tall img{height:360px}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}}
+@media(max-width:430px){.wrap{width:min(100% - 28px,1100px)}nav{align-items:flex-start;flex-direction:column;padding:14px 0}.navlinks{width:100%;justify-content:space-between}.facts{grid-template-columns:1fr 1fr}}
+</style>
 </head>
 <body>
-<header>
-  <nav class="wrap">
-    <a class="brand" href="#home">BIPL<span>AB.</span></a>
-    <div class="navlinks">
-      <a href="#about">About</a><a href="#skills">Skills</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a>
-    </div>
-  </nav>
-</header>
-
+<header><nav class="wrap">
+<a class="brand" href="#home">BIPL<span>AB.</span></a>
+<div class="navlinks"><a href="#about">About</a><a href="#skills">Skills</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></div>
+</nav></header>
 <main>
-  <section class="wrap hero" id="home">
-    <div>
-      <div class="eyebrow">Personal Portfolio</div>
-      <h1>Hi, I'm<br><span>Biplab Mondal</span></h1>
-      <p class="lead">Graphic Designer creating clean, thoughtful and eye-catching visual designs. I focus on posters, banners and creative backgrounds.</p>
-      <div class="actions">
-        <a class="btn primary" href="#portfolio">Explore My Work</a>
-        <a class="btn secondary" href="#contact">Get In Touch</a>
-      </div>
-    </div>
-    <div class="profile-wrap"><div class="profile" aria-label="Biplab Mondal initials">BM</div></div>
-  </section>
-
-  <section class="wrap" id="about">
-    <div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2></div>
-    <div class="about-grid">
-      <div class="card">
-        <h3>Design with purpose.</h3>
-        <p>I'm Biplab Mondal, a graphic designer interested in creating attractive and practical visual designs. This portfolio is a place to present selected creative work and make it easy for people to connect with me.</p>
-      </div>
-      <div class="facts">
-        <div class="fact"><strong>Posters</strong><small>Creative layouts</small></div>
-        <div class="fact"><strong>Banners</strong><small>Print & digital</small></div>
-        <div class="fact"><strong>Backgrounds</strong><small>Custom visuals</small></div>
-        <div class="fact"><strong>Illustrator</strong><small>Design workflow</small></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="wrap" id="skills">
-    <div class="section-head"><div class="eyebrow">What I work with</div><h2>My Skills</h2><p>Creative skills and design areas.</p></div>
-    <div class="skills">
-      <span class="skill">Adobe Illustrator</span><span class="skill">Poster Design</span>
-      <span class="skill">Banner Design</span><span class="skill">Background Design</span>
-      <span class="skill">Layout Design</span><span class="skill">Print Design</span>
-    </div>
-  </section>
-
-  <section class="wrap" id="portfolio">
-    <div class="section-head"><div class="eyebrow">Selected categories</div><h2>My Portfolio</h2><p>Replace these sample cards with images of your own completed designs.</p></div>
-    <div class="portfolio">
-      <article class="card work"><span class="number">01 / POSTER</span><h3>Poster Design</h3><p>Events, greetings & promotional artwork</p></article>
-      <article class="card work"><span class="number">02 / BANNER</span><h3>Banner Design</h3><p>Print-ready and digital banners</p></article>
-      <article class="card work"><span class="number">03 / BACKGROUND</span><h3>Background Design</h3><p>Creative backgrounds and visual layouts</p></article>
-    </div>
-  </section>
-
-  <section class="wrap" id="contact">
-    <div class="card contact-box">
-      <div><div class="eyebrow">Let's connect</div><h2>Have a project in mind?</h2><p>I'd be happy to hear about your design project. Add your real email address, WhatsApp number and social links here before publishing.</p></div>
-      <a class="btn primary" href="mailto:YOUR-EMAIL@example.com">Email Me</a>
-    </div>
-  </section>
+<section class="wrap hero" id="home">
+<div><div class="eyebrow">Personal Portfolio</div><h1>Hi, I'm<br><span>Biplab Mondal</span></h1>
+<p class="lead">Graphic Designer creating clean, thoughtful and eye-catching visual designs. I focus on posters, banners, visiting cards and creative backgrounds.</p>
+<div class="actions"><a class="btn primary" href="#portfolio">Explore My Work</a><a class="btn secondary" href="#contact">Get In Touch</a></div></div>
+<div class="profile-wrap"><div class="profile-frame"><img src="images/profile.png" alt="Biplab Mondal profile photo"></div></div>
+</section>
+<section class="wrap" id="about"><div class="section-head"><div class="eyebrow">A little about me</div><h2>About Me</h2></div>
+<div class="about-grid"><div class="card"><h3>Design with purpose.</h3><p>I'm Biplab Mondal, a graphic designer interested in creating attractive and practical visual designs. This portfolio presents selected work and makes it easy for people to connect with me.</p></div>
+<div class="facts"><div class="fact"><strong>Posters</strong><small>Creative layouts</small></div><div class="fact"><strong>Banners</strong><small>Print & digital</small></div><div class="fact"><strong>Visiting Cards</strong><small>Business identity</small></div><div class="fact"><strong>Backgrounds</strong><small>Custom visuals</small></div></div></div></section>
+<section class="wrap" id="skills"><div class="section-head"><div class="eyebrow">What I work with</div><h2>My Skills</h2><p>Creative skills and design areas.</p></div>
+<div class="skills"><span class="skill">Adobe Illustrator</span><span class="skill">Poster Design</span><span class="skill">Banner Design</span><span class="skill">Visiting Card Design</span><span class="skill">Background Design</span><span class="skill">Layout Design</span><span class="skill">Print Design</span></div></section>
+<section class="wrap" id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p>A selection of my graphic design work.</p></div>
+<div class="portfolio">
+<article class="card work wide"><img src="images/visiting-card.jpg" alt="Visiting card design sample"><h3>Visiting Card Design</h3><p>Business identity and print design</p></article>
+<article class="card work tall"><img src="images/banner-design.jpg" alt="Banner design sample"><h3>Banner Design</h3><p>Promotional and advertising artwork</p></article>
+<article class="card work wide"><img src="images/background-design.png" alt="Blue creative background design"><h3>Background Design</h3><p>Creative visual background</p></article>
+</div></section>
+<section class="wrap" id="contact"><div class="card contact-box"><div><div class="eyebrow">Let's connect</div><h2>Have a project in mind?</h2><p>Feel free to contact me for graphic design work and creative projects.</p></div>
+<div class="contact-links"><a class="contact-link" href="https://wa.me/8801600000498" target="_blank" rel="noopener"><strong>WhatsApp</strong>01600000498</a>
+<div class="contact-link"><strong>Email</strong>biplab8940@gmail@gmail.com</div></div></div></section>
 </main>
-
 <footer><div class="wrap"><span>© <span id="year"></span> Biplab Mondal. All rights reserved.</span><span>Designed with creativity.</span></div></footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
-</body>
-</html>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body></html>
