@@ -23,11 +23,44 @@ section{padding:76px 0}.section-head{margin-bottom:30px}.section-head h2{font-si
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}.card{background:linear-gradient(145deg,rgba(16,41,68,.92),rgba(10,29,50,.92));border:1px solid var(--line);border-radius:16px;padding:26px}.card p{color:var(--muted);margin-bottom:0}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:17px;border-radius:12px;background:rgba(0,200,255,.06);border:1px solid var(--line)}.fact strong{display:block;color:var(--blue);font-size:1.05rem}.fact small{color:var(--muted)}
 .skills{display:flex;flex-wrap:wrap;gap:12px}.skill{padding:10px 15px;border-radius:30px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.22);color:#dff8ff}
-.portfolio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.work{padding:14px;overflow:hidden}.work img{width:100%;height:auto;display:block;border-radius:10px;background:#f7f9fc}.work h3{margin:13px 4px 2px;font-size:1.2rem}.work p{margin:0 4px 5px;color:var(--muted);font-size:.9rem}
-.work.wide{grid-column:auto}
+.portfolio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.pcol{display:flex;flex-direction:column;gap:20px;min-width:0}.work{padding:14px;overflow:hidden;cursor:zoom-in}.work .thumb{position:relative;border-radius:10px;overflow:hidden}.work img{width:100%;height:auto;display:block;border-radius:10px;background:#f7f9fc;transition:transform .25s}.work:hover img{transform:scale(1.015)}.work h3{margin:13px 4px 2px;font-size:1.2rem}.work p{margin:0 4px 5px;color:var(--muted);font-size:.9rem}
+
+/* Collection (gallery) cards */
+.work.collection{cursor:pointer;overflow:visible;position:relative}
+.work.collection .thumb{overflow:visible}
+.work.collection .thumb::before,.work.collection .thumb::after{content:"";position:absolute;inset:0;border-radius:10px;background:#1a3a5c;border:1px solid var(--line);z-index:0;transition:transform .25s}
+.work.collection .thumb::before{transform:rotate(-3deg) translateY(4px)}
+.work.collection .thumb::after{transform:rotate(2.2deg) translateY(2px);background:#24507a}
+.work.collection:hover .thumb::before{transform:rotate(-5deg) translate(-6px,6px)}
+.work.collection:hover .thumb::after{transform:rotate(4deg) translate(6px,3px)}
+.work.collection img{position:relative;z-index:1}
+.count{position:absolute;z-index:2;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;background:rgba(3,19,33,.85);border:1px solid rgba(0,200,255,.45);color:var(--blue);font-weight:700;font-size:.82rem;backdrop-filter:blur(6px)}
+.count svg{width:15px;height:15px}
+.view-all{display:inline-flex;align-items:center;gap:6px;margin:6px 4px 2px;color:var(--blue);font-weight:700;font-size:.88rem}
+.view-all span{transition:transform .2s}.work.collection:hover .view-all span{transform:translateX(4px)}
+
 .contact-box{display:flex;align-items:center;justify-content:space-between;gap:25px}.contact-box p{max-width:600px;color:var(--muted)}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:260px}.contact-link{padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(0,200,255,.06);overflow-wrap:anywhere}.contact-link strong{color:var(--blue);display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+
+/* Lightbox gallery */
+#lightbox{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;background:rgba(3,10,20,.96)}
+#lightbox.open{display:flex}
+.lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;color:var(--muted);font-size:.92rem}
+.lb-title{color:var(--text);font-weight:700}.lb-counter{color:var(--blue);margin-left:10px;font-weight:700}
+.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 64px}
+.lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none}
+#lightbox button{border:1px solid var(--line);background:rgba(13,32,56,.92);color:var(--text);cursor:pointer;border-radius:50%;display:grid;place-items:center;transition:.2s}
+#lightbox button:hover{border-color:var(--blue);color:var(--blue)}
+.lb-close{width:42px;height:42px;font-size:1.5rem;line-height:1}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:1.6rem}
+.lb-prev{left:10px}.lb-next{right:10px}
+.lb-thumbs{display:flex;gap:10px;justify-content:center;padding:14px 18px 18px;overflow-x:auto}
+.lb-thumbs img{height:60px;width:auto;border-radius:6px;opacity:.45;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:.2s;background:#f7f9fc}
+.lb-thumbs img.active{opacity:1;border-color:var(--blue)}
+.lb-thumbs img:hover{opacity:.85}
+#lightbox.single .lb-nav,#lightbox.single .lb-thumbs,#lightbox.single .lb-counter{display:none}
+
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:240px}.portfolio{grid-template-columns:1fr}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}}
+@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:240px}.portfolio{grid-template-columns:1fr}.pcol{display:contents}.w-card{order:1}.w-banner{order:2}.w-menu{order:3}.w-poster{order:4}.w-bg{order:5}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}.lb-stage{padding:0 8px}.lb-nav{width:40px;height:40px;font-size:1.3rem}.lb-prev{left:6px}.lb-next{right:6px}.lb-thumbs img{height:48px}}
 @media(max-width:430px){.wrap{width:min(100% - 28px,1100px)}nav{align-items:flex-start;flex-direction:column;padding:14px 0}.navlinks{width:100%;justify-content:space-between}.facts{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -48,16 +81,134 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <div class="facts"><div class="fact"><strong>Posters</strong><small>Creative layouts</small></div><div class="fact"><strong>Banners</strong><small>Print & digital</small></div><div class="fact"><strong>Visiting Cards</strong><small>Business identity</small></div><div class="fact"><strong>Backgrounds</strong><small>Custom visuals</small></div></div></div></section>
 <section class="wrap" id="skills"><div class="section-head"><div class="eyebrow">What I work with</div><h2>My Skills</h2><p>Creative skills and design areas.</p></div>
 <div class="skills"><span class="skill">Adobe Illustrator</span><span class="skill">Poster Design</span><span class="skill">Banner Design</span><span class="skill">Visiting Card Design</span><span class="skill">Background Design</span><span class="skill">Layout Design</span><span class="skill">Print Design</span></div></section>
-<section class="wrap" id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p>A selection of my graphic design work.</p></div>
+<section class="wrap" id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p>A selection of my graphic design work. Click any collection to see all designs.</p></div>
 <div class="portfolio">
-<article class="card work wide"><img src="visiting-card.jpg" alt="Visiting card design sample"><h3>Visiting Card Design</h3><p>Business identity and print design</p></article>
-<article class="card work tall"><img src="banner-design.jpg" alt="Banner design sample"><h3>Banner Design</h3><p>Promotional and advertising artwork</p></article>
-<article class="card work wide"><img src="background-design.png" alt="Blue creative background design"><h3>Background Design</h3><p>Creative visual background</p></article>
+<div class="pcol">
+<article class="card work w-banner" data-title="Banner Design"
+  data-images="banner-design.png">
+  <div class="thumb"><img src="banner-design.png" alt="Banner design sample" loading="lazy"></div>
+  <h3>Banner Design</h3><p>Promotional and advertising artwork</p>
+</article>
+<article class="card work w-menu" data-title="Fast-Food Catalogue"
+  data-images="fast-food-catalogue.jpg">
+  <div class="thumb"><img src="fast-food-catalogue.jpg" alt="Fast-food catalogue and offer menu design" loading="lazy"></div>
+  <h3>Fast-Food Catalogue</h3><p>Offer menu and product catalogue design</p>
+</article>
+</div>
+<div class="pcol">
+<!-- VISITING CARD COLLECTION: add or remove file names in data-images (comma separated) -->
+<article class="card work w-card collection" data-title="Visiting Card Design"
+  data-images="visiting-card.jpg, card-mihir-enterprise.jpg, card-rowshanara-khatun.jpg, card-firoz-enterprise.jpg, card-stenwellip.jpg">
+  <div class="thumb"><img src="visiting-card.jpg" alt="Visiting card design collection" loading="lazy"><span class="count"></span></div>
+  <h3>Visiting Card Design</h3><p>Business identity and print design</p>
+  <div class="view-all">View all designs <span>→</span></div>
+</article>
+<!-- SOCIAL MEDIA POSTER COLLECTION: add or remove file names in data-images (comma separated) -->
+<article class="card work w-poster collection" data-title="Social Media Poster"
+  data-images="social-media-poster.jpg, poster-tour-packages.jpg, poster-graphics-course.jpg, poster-hajj-1.jpg, poster-hajj-2.jpg">
+  <div class="thumb"><img src="social-media-poster.jpg" alt="Social media poster collection" loading="lazy"><span class="count"></span></div>
+  <h3>Social Media Poster</h3><p>Festival, travel, course and promotional posts</p>
+  <div class="view-all">View all designs <span>→</span></div>
+</article>
+<article class="card work w-bg" data-title="Background Design"
+  data-images="background-design.png">
+  <div class="thumb"><img src="background-design.png" alt="Blue creative background design" loading="lazy"></div>
+  <h3>Background Design</h3><p>Creative visual background</p>
+</article>
+</div>
 </div></section>
 <section class="wrap" id="contact"><div class="card contact-box"><div><div class="eyebrow">Let's connect</div><h2>Have a project in mind?</h2><p>Feel free to contact me for graphic design work and creative projects.</p></div>
 <div class="contact-links"><a class="contact-link" href="https://wa.me/8801600000498" target="_blank" rel="noopener"><strong>WhatsApp</strong>01600000498</a>
 <div class="contact-link"><strong>Email</strong>biplab8940@gmail.com</div></div></div></section>
 </main>
 <footer><div class="wrap"><span>© <span id="year"></span> Biplab Mondal. All rights reserved.</span><span>Designed with creativity.</span></div></footer>
-<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Design gallery">
+  <div class="lb-top"><div><span class="lb-title"></span><span class="lb-counter"></span></div><button type="button" class="lb-close" aria-label="Close">&times;</button></div>
+  <div class="lb-stage">
+    <button type="button" class="lb-nav lb-prev" aria-label="Previous">&#8249;</button>
+    <img alt="">
+    <button type="button" class="lb-nav lb-next" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="lb-thumbs"></div>
+</div>
+
+<script>
+document.getElementById('year').textContent=new Date().getFullYear();
+(function(){
+  var lb=document.getElementById('lightbox'),
+      big=lb.querySelector('.lb-stage img'),
+      titleEl=lb.querySelector('.lb-title'),
+      counter=lb.querySelector('.lb-counter'),
+      thumbs=lb.querySelector('.lb-thumbs'),
+      list=[],idx=0,title='';
+
+  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg>';
+
+  function imagesOf(card){
+    return (card.getAttribute('data-images')||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
+  }
+
+  // Show "N designs" badge on collections
+  document.querySelectorAll('.work.collection').forEach(function(card){
+    var n=imagesOf(card).length, c=card.querySelector('.count');
+    if(c) c.innerHTML=icon+n+' designs';
+  });
+
+  function show(i){
+    idx=(i+list.length)%list.length;
+    big.src=list[idx];
+    big.alt=title+' '+(idx+1);
+    counter.textContent=(idx+1)+' / '+list.length;
+    thumbs.querySelectorAll('img').forEach(function(t,k){
+      t.classList.toggle('active',k===idx);
+      if(k===idx) t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
+    });
+  }
+
+  function open(card){
+    list=imagesOf(card); title=card.getAttribute('data-title')||'';
+    if(!list.length) return;
+    titleEl.textContent=title;
+    thumbs.innerHTML='';
+    list.forEach(function(src,k){
+      var t=document.createElement('img'); t.src=src; t.alt=''; t.loading='lazy';
+      t.addEventListener('click',function(e){e.stopPropagation();show(k)});
+      thumbs.appendChild(t);
+    });
+    lb.classList.toggle('single',list.length<2);
+    lb.classList.add('open');
+    document.body.style.overflow='hidden';
+    show(0);
+  }
+
+  function close(){lb.classList.remove('open');document.body.style.overflow=''}
+
+  document.querySelectorAll('.work').forEach(function(card){
+    card.addEventListener('click',function(){open(card)});
+  });
+
+  lb.querySelector('.lb-close').addEventListener('click',close);
+  lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(idx-1)});
+  lb.querySelector('.lb-next').addEventListener('click',function(e){e.stopPropagation();show(idx+1)});
+  lb.querySelector('.lb-stage').addEventListener('click',function(e){if(e.target===this)close()});
+
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('open'))return;
+    if(e.key==='Escape')close();
+    else if(e.key==='ArrowRight')show(idx+1);
+    else if(e.key==='ArrowLeft')show(idx-1);
+  });
+
+  // Mobile swipe
+  var sx=null;
+  big.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  big.addEventListener('touchend',function(e){
+    if(sx===null)return;
+    var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40) show(idx+(dx<0?1:-1));
+    sx=null;
+  });
+})();
+</script>
 </body></html>
