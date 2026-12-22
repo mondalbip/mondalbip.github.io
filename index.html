@@ -23,21 +23,13 @@ section{padding:76px 0}.section-head{margin-bottom:30px}.section-head h2{font-si
 .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:24px}.card{background:linear-gradient(145deg,rgba(16,41,68,.92),rgba(10,29,50,.92));border:1px solid var(--line);border-radius:16px;padding:26px}.card p{color:var(--muted);margin-bottom:0}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:17px;border-radius:12px;background:rgba(0,200,255,.06);border:1px solid var(--line)}.fact strong{display:block;color:var(--blue);font-size:1.05rem}.fact small{color:var(--muted)}
 .skills{display:flex;flex-wrap:wrap;gap:12px}.skill{padding:10px 15px;border-radius:30px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.22);color:#dff8ff}
-.portfolio{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:20px}.pcol{display:flex;flex-direction:column;gap:20px;min-width:0}.work{padding:14px;overflow:hidden;cursor:zoom-in}.work .thumb{position:relative;border-radius:10px;overflow:hidden}.work img{width:100%;height:auto;display:block;border-radius:10px;background:#f7f9fc;transition:transform .25s}.work:hover img{transform:scale(1.015)}.work h3{margin:13px 4px 2px;font-size:1.2rem}.work p{margin:0 4px 5px;color:var(--muted);font-size:.9rem}
-
-/* Collection (gallery) cards */
-.work.collection{cursor:pointer;overflow:visible;position:relative}
-.work.collection .thumb{overflow:visible}
-.work.collection .thumb::before,.work.collection .thumb::after{content:"";position:absolute;inset:0;border-radius:10px;background:#1a3a5c;border:1px solid var(--line);z-index:0;transition:transform .25s}
-.work.collection .thumb::before{transform:rotate(-3deg) translateY(4px)}
-.work.collection .thumb::after{transform:rotate(2.2deg) translateY(2px);background:#24507a}
-.work.collection:hover .thumb::before{transform:rotate(-5deg) translate(-6px,6px)}
-.work.collection:hover .thumb::after{transform:rotate(4deg) translate(6px,3px)}
-.work.collection img{position:relative;z-index:1}
-.count{position:absolute;z-index:2;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;background:rgba(3,19,33,.85);border:1px solid rgba(0,200,255,.45);color:var(--blue);font-weight:700;font-size:.82rem;backdrop-filter:blur(6px)}
-.count svg{width:15px;height:15px}
-.view-all{display:inline-flex;align-items:center;gap:6px;margin:6px 4px 2px;color:var(--blue);font-weight:700;font-size:.88rem}
-.view-all span{transition:transform .2s}.work.collection:hover .view-all span{transform:translateX(4px)}
+/* Portfolio gallery: every design keeps its own shape (no cropping) */
+.cat{margin:40px 0 16px;font-size:1.3rem;border-left:4px solid var(--blue);padding-left:12px;line-height:1.3}
+.gallery{--h:300px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px}
+.gallery::after{content:"";flex:1000000 0 0}
+.item{flex:var(--r) 1 calc(var(--r) * var(--h));min-width:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--panel);cursor:zoom-in;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.item:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--blue),0 10px 28px rgba(0,0,0,.4)}
+.item img{display:block;width:100%;height:auto;aspect-ratio:var(--r)}
 
 .contact-box{display:flex;align-items:center;justify-content:space-between;gap:25px}.contact-box p{max-width:600px;color:var(--muted)}.contact-links{display:flex;flex-direction:column;gap:12px;min-width:260px}.contact-link{padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:rgba(0,200,255,.06);overflow-wrap:anywhere}.contact-link strong{color:var(--blue);display:block;font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
 
@@ -46,21 +38,16 @@ section{padding:76px 0}.section-head{margin-bottom:30px}.section-head h2{font-si
 #lightbox.open{display:flex}
 .lb-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;color:var(--muted);font-size:.92rem}
 .lb-title{color:var(--text);font-weight:700}.lb-counter{color:var(--blue);margin-left:10px;font-weight:700}
-.lb-stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 64px}
+.lb-stage{flex:1;margin-bottom:18px;min-height:0;display:flex;align-items:center;justify-content:center;position:relative;padding:0 64px}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 60px rgba(0,0,0,.6);user-select:none;-webkit-user-drag:none}
 #lightbox button{border:1px solid var(--line);background:rgba(13,32,56,.92);color:var(--text);cursor:pointer;border-radius:50%;display:grid;place-items:center;transition:.2s}
 #lightbox button:hover{border-color:var(--blue);color:var(--blue)}
 .lb-close{width:42px;height:42px;font-size:1.5rem;line-height:1}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;font-size:1.6rem}
 .lb-prev{left:10px}.lb-next{right:10px}
-.lb-thumbs{display:flex;gap:10px;justify-content:center;padding:14px 18px 18px;overflow-x:auto}
-.lb-thumbs img{height:60px;width:auto;border-radius:6px;opacity:.45;border:2px solid transparent;cursor:pointer;flex-shrink:0;transition:.2s;background:#f7f9fc}
-.lb-thumbs img.active{opacity:1;border-color:var(--blue)}
-.lb-thumbs img:hover{opacity:.85}
-#lightbox.single .lb-nav,#lightbox.single .lb-thumbs,#lightbox.single .lb-counter{display:none}
-
+#lightbox.single .lb-nav,#lightbox.single 
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:240px}.portfolio{grid-template-columns:1fr}.pcol{display:contents}.w-card{order:1}.w-banner{order:2}.w-menu{order:3}.w-poster{order:4}.w-bg{order:5}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}.lb-stage{padding:0 8px}.lb-nav{width:40px;height:40px;font-size:1.3rem}.lb-prev{left:6px}.lb-next{right:6px}.lb-thumbs img{height:48px}}
+@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:240px}.gallery{flex-direction:column;align-items:stretch}.gallery::after{display:none}.item{flex:none;width:100%}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}.lb-stage{padding:0 8px}.lb-nav{width:40px;height:40px;font-size:1.3rem}.lb-prev{left:6px}.lb-next{right:6px}}
 @media(max-width:430px){.wrap{width:min(100% - 28px,1100px)}nav{align-items:flex-start;flex-direction:column;padding:14px 0}.navlinks{width:100%;justify-content:space-between}.facts{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -81,42 +68,79 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <div class="facts"><div class="fact"><strong>Posters</strong><small>Creative layouts</small></div><div class="fact"><strong>Banners</strong><small>Print & digital</small></div><div class="fact"><strong>Visiting Cards</strong><small>Business identity</small></div><div class="fact"><strong>Backgrounds</strong><small>Custom visuals</small></div></div></div></section>
 <section class="wrap" id="skills"><div class="section-head"><div class="eyebrow">What I work with</div><h2>My Skills</h2><p>Creative skills and design areas.</p></div>
 <div class="skills"><span class="skill">Adobe Illustrator</span><span class="skill">Poster Design</span><span class="skill">Banner Design</span><span class="skill">Visiting Card Design</span><span class="skill">Background Design</span><span class="skill">Layout Design</span><span class="skill">Print Design</span></div></section>
-<section class="wrap" id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p>A selection of my graphic design work. Click any collection to see all designs.</p></div>
-<div class="portfolio">
-<div class="pcol">
-<article class="card work w-banner" data-title="Banner Design"
-  data-images="banner-design.jpg">
-  <div class="thumb"><img src="banner-design.jpg" alt="Banner design sample" loading="lazy"></div>
-  <h3>Banner Design</h3><p>Promotional and advertising artwork</p>
-</article>
-<article class="card work w-menu" data-title="Fast-Food Catalogue"
-  data-images="fast-food-catalogue.jpg">
-  <div class="thumb"><img src="fast-food-catalogue.jpg" alt="Fast-food catalogue and offer menu design" loading="lazy"></div>
-  <h3>Fast-Food Catalogue</h3><p>Offer menu and product catalogue design</p>
-</article>
+<section class="wrap" id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p>A selection of my graphic design work. Click any design to view it full size.</p></div>
+<!-- NOTUN CHHOBI ADD KORTE: je category te chan sekhane ekta <button class="item">...</button> line copy kore file name bodle din. Size automatic set hobe. -->
+
+<h3 class="cat">Banner Design</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:1.9827"><img src="02.jpg" alt="Political discussion meeting banner" width="1600" height="807" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.3998"><img src="banner-design.jpg" alt="Eye care center offer banner" width="7201" height="18011" loading="lazy"></button>
 </div>
-<div class="pcol">
-<!-- VISITING CARD COLLECTION: add or remove file names in data-images (comma separated) -->
-<article class="card work w-card collection" data-title="Visiting Card Design"
-  data-images="visiting-card.jpg, card-mihir-enterprise.jpg, card-rowshanara-khatun.png, card-firoz-enterprise.png, card-stenwellip.jpg">
-  <div class="thumb"><img src="visiting-card.jpg" alt="Visiting card design collection" loading="lazy"><span class="count"></span></div>
-  <h3>Visiting Card Design</h3><p>Business identity and print design</p>
-  <div class="view-all">View all designs <span>→</span></div>
-</article>
-<!-- SOCIAL MEDIA POSTER COLLECTION: add or remove file names in data-images (comma separated) -->
-<article class="card work w-poster collection" data-title="Social Media Poster"
-  data-images="social-media-poster.jpg, poster-tour-packages.png, poster-graphics-course.png, poster-hajj-1.png, poster-hajj-2.png">
-  <div class="thumb"><img src="social-media-poster.jpg" alt="Social media poster collection" loading="lazy"><span class="count"></span></div>
-  <h3>Social Media Poster</h3><p>Festival, travel, course and promotional posts</p>
-  <div class="view-all">View all designs <span>→</span></div>
-</article>
-<article class="card work w-bg" data-title="Background Design"
-  data-images="background-design.png">
-  <div class="thumb"><img src="background-design.png" alt="Blue creative background design" loading="lazy"></div>
-  <h3>Background Design</h3><p>Creative visual background</p>
-</article>
+
+<h3 class="cat">Social Media &amp; Poster Design</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.7612"><img src="03.jpg" alt="Founding anniversary poster" width="1218" height="1600" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.0000"><img src="social-media-poster.jpg" alt="Happy Diwali post" width="1600" height="1600" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7070"><img src="poster-graphics-course.png" alt="Graphics design course poster" width="2483" height="3512" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.0000"><img src="poster-hajj-1.png" alt="Hajj pre-registration poster 1" width="1800" height="1800" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.0039"><img src="poster-hajj-2.png" alt="Hajj pre-registration poster 2" width="1812" height="1805" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.6897"><img src="poster-tour-packages.png" alt="Tour package posters" width="2332" height="3381" loading="lazy"></button>
 </div>
-</div></section>
+
+<h3 class="cat">Product Advertisement</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.9992"><img src="product.jpg" alt="Jewellery combo offer 1" width="1201" height="1202" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.0000"><img src="product2.jpg" alt="Jewellery combo offer 2" width="900" height="900" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Packaging Design</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:1.0000"><img src="04.jpg" alt="Syrup packaging" width="1472" height="1472" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.6710"><img src="05.jpg" alt="Mosquito coil packaging" width="894" height="535" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Book Cover Design</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:1.5810"><img src="book-cover.jpg" alt="Bar council revision book cover" width="1600" height="1012" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.8865"><img src="book-cover1.jpg" alt="Law practice manual cover" width="2560" height="1357" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.6842"><img src="book-cover2.jpg" alt="Written exam hand note cover" width="1600" height="950" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.0000"><img src="book-cover3.jpg" alt="MCQ hand note promotion" width="1501" height="1501" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Book Inner Page Design</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five.jpg" alt="Bangla grammar title page" width="2452" height="3198" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five2.jpg" alt="English grammar title page" width="2452" height="3198" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five3.jpg" alt="Bangla publication information page" width="2452" height="3198" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five4.jpg" alt="English publication information page" width="2452" height="3198" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Visiting Card Design</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:1.5657"><img src="visiting-card.jpg" alt="Parvez Enterprise card" width="1536" height="981" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.6000"><img src="card-mihir-enterprise.jpg" alt="Mihir Enterprise card" width="960" height="600" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.5523"><img src="card-rowshanara-khatun.png" alt="Advocate Rowshanara Khatun card" width="1009" height="650" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.6842"><img src="card-firoz-enterprise.png" alt="Firoz Enterprise card" width="960" height="570" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.6261"><img src="card-stenwellip.jpg" alt="Stenwellip &amp; Associates card" width="623" height="995" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Cash Memo &amp; Money Receipt</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.7219"><img src="cash-memo.jpg" alt="Cash memo" width="2481" height="3437" loading="lazy"></button>
+  <button type="button" class="item" style="--r:2.1204"><img src="money-receipt.jpg" alt="Money receipt" width="2483" height="1171" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Menu &amp; Catalogue</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.6969"><img src="fast-food-catalogue.jpg" alt="Fast-food offer menu" width="1115" height="1600" loading="lazy"></button>
+</div>
+
+<h3 class="cat">Invitation &amp; Background</h3>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.7130"><img src="aniversary-design.jpg" alt="Anniversary design" width="2552" height="3579" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.6549"><img src="background-design.png" alt="Blue background design" width="1006" height="1536" loading="lazy"></button>
+</div>
+</section>
 <section class="wrap" id="contact"><div class="card contact-box"><div><div class="eyebrow">Let's connect</div><h2>Have a project in mind?</h2><p>Feel free to contact me for graphic design work and creative projects.</p></div>
 <div class="contact-links"><a class="contact-link" href="https://wa.me/8801600000498" target="_blank" rel="noopener"><strong>WhatsApp</strong>01600000498</a>
 <div class="contact-link"><strong>Email</strong>biplab8940@gmail.com</div></div></div></section>
@@ -130,7 +154,6 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
     <img alt="">
     <button type="button" class="lb-nav lb-next" aria-label="Next">&#8250;</button>
   </div>
-  <div class="lb-thumbs"></div>
 </div>
 
 <script>
@@ -140,53 +163,28 @@ document.getElementById('year').textContent=new Date().getFullYear();
       big=lb.querySelector('.lb-stage img'),
       titleEl=lb.querySelector('.lb-title'),
       counter=lb.querySelector('.lb-counter'),
-      thumbs=lb.querySelector('.lb-thumbs'),
-      list=[],idx=0,title='';
+      items=[].slice.call(document.querySelectorAll('.gallery .item')),
+      idx=0;
 
-  var icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="7" width="14" height="14" rx="2"/><path d="M3 17V5a2 2 0 0 1 2-2h12"/></svg>';
-
-  function imagesOf(card){
-    return (card.getAttribute('data-images')||'').split(',').map(function(s){return s.trim()}).filter(Boolean);
-  }
-
-  // Show "N designs" badge on collections
-  document.querySelectorAll('.work.collection').forEach(function(card){
-    var n=imagesOf(card).length, c=card.querySelector('.count');
-    if(c) c.innerHTML=icon+n+' designs';
+  // Read each picture's real shape, so a replaced or new image fits by itself
+  items.forEach(function(item,k){
+    var img=item.querySelector('img');
+    function fit(){ if(img.naturalWidth) item.style.setProperty('--r',img.naturalWidth/img.naturalHeight); }
+    img.addEventListener('load',fit);
+    if(img.complete) fit();
+    item.addEventListener('click',function(){open(k)});
   });
 
   function show(i){
-    idx=(i+list.length)%list.length;
-    big.src=list[idx];
-    big.alt=title+' '+(idx+1);
-    counter.textContent=(idx+1)+' / '+list.length;
-    thumbs.querySelectorAll('img').forEach(function(t,k){
-      t.classList.toggle('active',k===idx);
-      if(k===idx) t.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});
-    });
+    idx=(i+items.length)%items.length;
+    var img=items[idx].querySelector('img');
+    big.src=img.getAttribute('src');
+    big.alt=img.alt;
+    titleEl.textContent=img.alt;
+    counter.textContent=(idx+1)+' / '+items.length;
   }
-
-  function open(card){
-    list=imagesOf(card); title=card.getAttribute('data-title')||'';
-    if(!list.length) return;
-    titleEl.textContent=title;
-    thumbs.innerHTML='';
-    list.forEach(function(src,k){
-      var t=document.createElement('img'); t.src=src; t.alt=''; t.loading='lazy';
-      t.addEventListener('click',function(e){e.stopPropagation();show(k)});
-      thumbs.appendChild(t);
-    });
-    lb.classList.toggle('single',list.length<2);
-    lb.classList.add('open');
-    document.body.style.overflow='hidden';
-    show(0);
-  }
-
+  function open(i){lb.classList.add('open');document.body.style.overflow='hidden';show(i)}
   function close(){lb.classList.remove('open');document.body.style.overflow=''}
-
-  document.querySelectorAll('.work').forEach(function(card){
-    card.addEventListener('click',function(){open(card)});
-  });
 
   lb.querySelector('.lb-close').addEventListener('click',close);
   lb.querySelector('.lb-prev').addEventListener('click',function(e){e.stopPropagation();show(idx-1)});
