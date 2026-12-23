@@ -24,10 +24,14 @@ section{padding:76px 0}.section-head{margin-bottom:30px}.section-head h2{font-si
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fact{padding:17px;border-radius:12px;background:rgba(0,200,255,.06);border:1px solid var(--line)}.fact strong{display:block;color:var(--blue);font-size:1.05rem}.fact small{color:var(--muted)}
 .skills{display:flex;flex-wrap:wrap;gap:12px}.skill{padding:10px 15px;border-radius:30px;background:rgba(0,200,255,.08);border:1px solid rgba(0,200,255,.22);color:#dff8ff}
 /* Portfolio gallery: every design keeps its own shape (no cropping) */
-.cat{margin:40px 0 16px;font-size:1.3rem;border-left:4px solid var(--blue);padding-left:12px;line-height:1.3}
-.gallery{--h:300px;display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px}
-.gallery::after{content:"";flex:1000000 0 0}
-.item{flex:var(--r) 1 calc(var(--r) * var(--h));min-width:0;padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--panel);cursor:zoom-in;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.cat{display:flex;flex-direction:column;align-items:center;text-align:center;margin:64px 0 24px}
+.cat span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:linear-gradient(145deg,var(--blue),var(--blue2));color:#031321;font-weight:800;box-shadow:0 0 0 7px rgba(0,200,255,.1)}
+.cat h3{margin:16px 0 0;font-size:clamp(1.35rem,4vw,2rem);line-height:1.25;text-transform:uppercase;letter-spacing:1.5px}
+.cat h3::after{content:"";display:block;width:76px;height:4px;margin:12px auto 0;border-radius:4px;background:linear-gradient(90deg,var(--blue),var(--blue2))}
+/* Landscape = 1 per row, portrait and square = 2 per row */
+.gallery{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:14px}
+.item{width:calc(50% - 7px);padding:0;border:0;border-radius:10px;overflow:hidden;background:var(--panel);cursor:zoom-in;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.item.wide{width:100%}
 .item:hover{transform:translateY(-3px);box-shadow:0 0 0 2px var(--blue),0 10px 28px rgba(0,0,0,.4)}
 .item img{display:block;width:100%;height:auto;aspect-ratio:var(--r)}
 
@@ -47,7 +51,7 @@ section{padding:76px 0}.section-head{margin-bottom:30px}.section-head h2{font-si
 .lb-prev{left:10px}.lb-next{right:10px}
 #lightbox.single .lb-nav,#lightbox.single 
 footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:.88rem}footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:240px}.gallery{flex-direction:column;align-items:stretch}.gallery::after{display:none}.item{flex:none;width:100%}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}.lb-stage{padding:0 8px}.lb-nav{width:40px;height:40px;font-size:1.3rem}.lb-prev{left:6px}.lb-next{right:6px}}
+@media(max-width:760px){.navlinks{gap:12px;font-size:.82rem}.hero,.about-grid{grid-template-columns:1fr}.hero{text-align:center;gap:38px;padding-top:58px}.lead{margin-inline:auto}.actions{justify-content:center}.profile-wrap{grid-row:1}.profile-frame{width:240px}.gallery{gap:10px}.item{width:calc(50% - 5px)}.item.wide{width:100%}.cat{margin-top:46px}.contact-box{align-items:flex-start;flex-direction:column}.contact-links{width:100%}.lb-stage{padding:0 8px}.lb-nav{width:40px;height:40px;font-size:1.3rem}.lb-prev{left:6px}.lb-next{right:6px}}
 @media(max-width:430px){.wrap{width:min(100% - 28px,1100px)}nav{align-items:flex-start;flex-direction:column;padding:14px 0}.navlinks{width:100%;justify-content:space-between}.facts{grid-template-columns:1fr 1fr}}
 </style>
 </head>
@@ -71,13 +75,32 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
 <section class="wrap" id="portfolio"><div class="section-head"><div class="eyebrow">Selected work</div><h2>My Portfolio</h2><p>A selection of my graphic design work. Click any design to view it full size.</p></div>
 <!-- NOTUN CHHOBI ADD KORTE: je category te chan sekhane ekta <button class="item">...</button> line copy kore file name bodle din. Size automatic set hobe. -->
 
-<h3 class="cat">Banner Design</h3>
+<div class="cat"><span>01</span><h3>Book Cover Design</h3></div>
 <div class="gallery">
-  <button type="button" class="item" style="--r:1.9827"><img src="02.jpg" alt="Political discussion meeting banner" width="1600" height="807" loading="lazy"></button>
-  <button type="button" class="item" style="--r:0.3998"><img src="banner-design.jpg" alt="Eye care center offer banner" width="7201" height="18011" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.5810"><img src="book-cover.jpg" alt="Bar council revision book cover" width="1600" height="1012" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.8865"><img src="book-cover1.jpg" alt="Law practice manual cover" width="2560" height="1357" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.6842"><img src="book-cover2.jpg" alt="Written exam hand note cover" width="1600" height="950" loading="lazy"></button>
+  <button type="button" class="item" style="--r:1.0000"><img src="book-cover3.jpg" alt="MCQ hand note promotion" width="1501" height="1501" loading="lazy"></button>
 </div>
 
-<h3 class="cat">Social Media &amp; Poster Design</h3>
+<div class="cat"><span>02</span><h3>Book Inner Page Design</h3></div>
+<div class="gallery">
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five.jpg" alt="Bangla grammar title page" width="2452" height="3198" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five2.jpg" alt="English grammar title page" width="2452" height="3198" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five3.jpg" alt="Bangla publication information page" width="2452" height="3198" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five4.jpg" alt="English publication information page" width="2452" height="3198" loading="lazy"></button>
+</div>
+
+<div class="cat"><span>03</span><h3>Visiting Card Design</h3></div>
+<div class="gallery">
+  <button type="button" class="item wide" style="--r:1.5657"><img src="visiting-card.jpg" alt="Parvez Enterprise card" width="1536" height="981" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.6000"><img src="card-mihir-enterprise.jpg" alt="Mihir Enterprise card" width="960" height="600" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.5523"><img src="card-rowshanara-khatun.png" alt="Advocate Rowshanara Khatun card" width="1009" height="650" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.6842"><img src="card-firoz-enterprise.png" alt="Firoz Enterprise card" width="960" height="570" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.6261"><img src="card-stenwellip.jpg" alt="Stenwellip &amp; Associates card" width="623" height="995" loading="lazy"></button>
+</div>
+
+<div class="cat"><span>04</span><h3>Social Media &amp; Poster Design</h3></div>
 <div class="gallery">
   <button type="button" class="item" style="--r:0.7612"><img src="03.jpg" alt="Founding anniversary poster" width="1218" height="1600" loading="lazy"></button>
   <button type="button" class="item" style="--r:1.0000"><img src="social-media-poster.jpg" alt="Happy Diwali post" width="1600" height="1600" loading="lazy"></button>
@@ -87,55 +110,36 @@ footer{border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-s
   <button type="button" class="item" style="--r:0.6897"><img src="poster-tour-packages.png" alt="Tour package posters" width="2332" height="3381" loading="lazy"></button>
 </div>
 
-<h3 class="cat">Product Advertisement</h3>
+<div class="cat"><span>05</span><h3>Cash Memo &amp; Money Receipt</h3></div>
+<div class="gallery">
+  <button type="button" class="item wide" style="--r:2.1204"><img src="money-receipt.jpg" alt="Money receipt" width="2483" height="1171" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.7219"><img src="cash-memo.jpg" alt="Cash memo" width="2481" height="3437" loading="lazy"></button>
+</div>
+
+<div class="cat"><span>06</span><h3>Product Advertisement</h3></div>
 <div class="gallery">
   <button type="button" class="item" style="--r:0.9992"><img src="product.jpg" alt="Jewellery combo offer 1" width="1201" height="1202" loading="lazy"></button>
   <button type="button" class="item" style="--r:1.0000"><img src="product2.jpg" alt="Jewellery combo offer 2" width="900" height="900" loading="lazy"></button>
 </div>
 
-<h3 class="cat">Packaging Design</h3>
+<div class="cat"><span>07</span><h3>Packaging Design</h3></div>
 <div class="gallery">
+  <button type="button" class="item wide" style="--r:1.6710"><img src="05.jpg" alt="Mosquito coil packaging" width="894" height="535" loading="lazy"></button>
   <button type="button" class="item" style="--r:1.0000"><img src="04.jpg" alt="Syrup packaging" width="1472" height="1472" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.6710"><img src="05.jpg" alt="Mosquito coil packaging" width="894" height="535" loading="lazy"></button>
 </div>
 
-<h3 class="cat">Book Cover Design</h3>
+<div class="cat"><span>08</span><h3>Banner Design</h3></div>
 <div class="gallery">
-  <button type="button" class="item" style="--r:1.5810"><img src="book-cover.jpg" alt="Bar council revision book cover" width="1600" height="1012" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.8865"><img src="book-cover1.jpg" alt="Law practice manual cover" width="2560" height="1357" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.6842"><img src="book-cover2.jpg" alt="Written exam hand note cover" width="1600" height="950" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.0000"><img src="book-cover3.jpg" alt="MCQ hand note promotion" width="1501" height="1501" loading="lazy"></button>
+  <button type="button" class="item wide" style="--r:1.9827"><img src="02.jpg" alt="Political discussion meeting banner" width="1600" height="807" loading="lazy"></button>
+  <button type="button" class="item" style="--r:0.3998"><img src="banner-design.jpg" alt="Eye care center offer banner" width="7201" height="18011" loading="lazy"></button>
 </div>
 
-<h3 class="cat">Book Inner Page Design</h3>
-<div class="gallery">
-  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five.jpg" alt="Bangla grammar title page" width="2452" height="3198" loading="lazy"></button>
-  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five2.jpg" alt="English grammar title page" width="2452" height="3198" loading="lazy"></button>
-  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five3.jpg" alt="Bangla publication information page" width="2452" height="3198" loading="lazy"></button>
-  <button type="button" class="item" style="--r:0.7667"><img src="inner-page-class-five4.jpg" alt="English publication information page" width="2452" height="3198" loading="lazy"></button>
-</div>
-
-<h3 class="cat">Visiting Card Design</h3>
-<div class="gallery">
-  <button type="button" class="item" style="--r:1.5657"><img src="visiting-card.jpg" alt="Parvez Enterprise card" width="1536" height="981" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.6000"><img src="card-mihir-enterprise.jpg" alt="Mihir Enterprise card" width="960" height="600" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.5523"><img src="card-rowshanara-khatun.png" alt="Advocate Rowshanara Khatun card" width="1009" height="650" loading="lazy"></button>
-  <button type="button" class="item" style="--r:1.6842"><img src="card-firoz-enterprise.png" alt="Firoz Enterprise card" width="960" height="570" loading="lazy"></button>
-  <button type="button" class="item" style="--r:0.6261"><img src="card-stenwellip.jpg" alt="Stenwellip &amp; Associates card" width="623" height="995" loading="lazy"></button>
-</div>
-
-<h3 class="cat">Cash Memo &amp; Money Receipt</h3>
-<div class="gallery">
-  <button type="button" class="item" style="--r:0.7219"><img src="cash-memo.jpg" alt="Cash memo" width="2481" height="3437" loading="lazy"></button>
-  <button type="button" class="item" style="--r:2.1204"><img src="money-receipt.jpg" alt="Money receipt" width="2483" height="1171" loading="lazy"></button>
-</div>
-
-<h3 class="cat">Menu &amp; Catalogue</h3>
+<div class="cat"><span>09</span><h3>Menu &amp; Catalogue</h3></div>
 <div class="gallery">
   <button type="button" class="item" style="--r:0.6969"><img src="fast-food-catalogue.jpg" alt="Fast-food offer menu" width="1115" height="1600" loading="lazy"></button>
 </div>
 
-<h3 class="cat">Invitation &amp; Background</h3>
+<div class="cat"><span>10</span><h3>Invitation &amp; Background</h3></div>
 <div class="gallery">
   <button type="button" class="item" style="--r:0.7130"><img src="aniversary-design.jpg" alt="Anniversary design" width="2552" height="3579" loading="lazy"></button>
   <button type="button" class="item" style="--r:0.6549"><img src="background-design.png" alt="Blue background design" width="1006" height="1536" loading="lazy"></button>
@@ -169,7 +173,12 @@ document.getElementById('year').textContent=new Date().getFullYear();
   // Read each picture's real shape, so a replaced or new image fits by itself
   items.forEach(function(item,k){
     var img=item.querySelector('img');
-    function fit(){ if(img.naturalWidth) item.style.setProperty('--r',img.naturalWidth/img.naturalHeight); }
+    function fit(){
+      if(!img.naturalWidth) return;
+      var r=img.naturalWidth/img.naturalHeight;
+      item.style.setProperty('--r',r);
+      item.classList.toggle('wide',r>1.05);
+    }
     img.addEventListener('load',fit);
     if(img.complete) fit();
     item.addEventListener('click',function(){open(k)});
